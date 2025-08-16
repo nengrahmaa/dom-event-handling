@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event</title>
+</head>
+
+<body>
+
+    <button onclick="buttonClicked()">Klik saya!</button>
+    <button ondblclick="buttonClicked()">Klik 2 kali!</button>
+
+    <h3>Klik tombol untuk mengubah warna latar</h3>
+    <button onclick="ubahWarna()">Ubah Warna</button>
+
+    <p id="teks">Teks ini bisa disembunyikan.</p>
+    <button onclick="toggleTeks()">Sembunyikan/Tampilkan</button>
+
+    <h3>Todo List</h3>
+    <input type="text" id="todoInput" placeholder="Tulis kegiatan" />
+    <button onclick="tambahTodo()">Tambah</button>
+    <ul id="todoList"></ul>
+
+    <!-- mouse -->
+    <button id="btn-enter">Mouse Enter</button>
+    <button id="btn-hover">Hover</button>
+    <button id="btn-out">Mouse Out</button>
+
+    <!-- keyboard -->
+    <h1 id="keydown"></h1>
+    <h1 id="pressed"></h1>
+    <h1 id="keyup"></h1>
+
+    <h3>Ketik nama Anda:</h3>
+    <input type="text" id="namaInput" onkeyup="tampilkanNama()" />
+    <p id="outputNama"></p>
+
+    <!-- .. -->
+    <label for="fruit">Pilih buah favorit:</label>
+    <select id="fruit" onchange="showSelectedFruit()">
+        <option value="apple">Apel</option>
+        <option value="banana">Pisang</option>
+        <option value="orange">Jeruk</option>
+    </select>
+
+    <h3>Pilih Provinsi:</h3>
+    <select id="provinsi" onchange="tampilkanKota()">
+        <option value="">-- Pilih --</option>
+        <option value="jabar">Jawa Barat</option>
+        <option value="jateng">Jawa Tengah</option>
+        <option value="jatim">Jawa Timur</option>
+    </select>
+    <p id="hasilProvinsi"></p>
+
+
+
+    <script>
+        function tampilkanKota() {
+            const select = document.getElementById("provinsi").value;
+            let hasil = "";
+
+            if (select === "jabar") hasil = "Contoh kota: Bandung, Bogor";
+            else if (select === "jateng") hasil = "Contoh kota: Semarang, Solo";
+            else if (select === "jatim") hasil = "Contoh kota: Surabaya, Malang";
+            else hasil = "";
+
+            document.getElementById("hasilProvinsi").textContent = hasil;
+        }
+        // onclick
+
+        function buttonClicked() {
+            alert('Tombol telah diklik!');
+        }
+
+        function ubahWarna() {
+            document.body.style.backgroundColor = "lightblue";
+        }
+        //
+        function tambahTodo() {
+            const input = document.getElementById("todoInput");
+            const teks = input.value.trim();
+            if (teks !== "") {
+                const li = document.createElement("li");
+                li.textContent = teks;
+                li.onclick = function () {
+                    li.remove(); // klik untuk hapus
+                };
+
+                document.getElementById("todoList").appendChild(li);
+                input.value = "";
+            }
+        }
+
+        /////
+        let tampil = true;
+
+        function toggleTeks() {
+            const teks = document.getElementById("teks");
+            tampil = !tampil;
+            teks.style.display = tampil ? "block" : "none";
+        }
+
+        // mouse
+        const btnEnter = document.getElementById("btn-enter");
+        const btnHover = document.getElementById("btn-hover");
+        const btnOut = document.getElementById("btn-out");
+
+        btnEnter.addEventListener("mouseenter", function (event) {
+            event.target.innerText = "Mouse sudah masuk";
+        });
+
+        btnOut.addEventListener("mouseout", function (event) {
+            event.target.innerText = "Mouse sudah keluar";
+        });
+
+        btnHover.addEventListener("mouseover", function (event) {
+            event.target.innerText = "Mouse sudah di atas elemen";
+        });
+
+        // keyboard
+        const keydown = document.getElementById("keydown");
+        const pressed = document.getElementById("pressed");
+        const keyup = document.getElementById("keyup");
+
+        document.addEventListener("keydown", function (event) {
+            keydown.innerText = `menekan: ${event.key}`;
+        });
+
+        document.addEventListener("keypress", function (event) {
+            pressed.innerText = `menahan: ${event.key}`;
+        });
+
+        document.addEventListener("keyup", function (event) {
+            keyup.innerText = `melepas: ${event.key}`;
+        });
+        //keyup
+        function tampilkanNama() {
+            const nama = document.getElementById("namaInput").value;
+            document.getElementById("outputNama").textContent = "Halo, " + nama + "!";
+        }
+
+        function showSelectedFruit() {
+            let selectedFruit =
+                document.getElementById("fruit").value;
+            console.log("Buah favorit Kita: " + selectedFruit);
+        } 
+    </script>
+
+</body>
+
+</html>
